@@ -292,7 +292,7 @@
             showTypingIndicator();
 
             // Send to backend
-            fetch('chatbot_api.php', {
+                fetch('/api/chatbot', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -303,7 +303,7 @@
             .then(data => {
                 removeTypingIndicator();
                 setTimeout(() => {
-                    addMessage(data.bot_response, 'bot');
+                        addMessage(data.response, 'bot');
                 }, 300);
             })
             .catch(error => {
