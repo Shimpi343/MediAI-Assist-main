@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MediAI-Assist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            font-size: 1.5em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-email {
+            font-size: 0.9em;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-section h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-card.appointments {
+            border-left-color: #ff6b6b;
+        }
+
+        .stat-card.consultations {
+            border-left-color: #4ecdc4;
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .action-btn {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .action-btn:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .action-btn .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .action-btn .text {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .action-btn .description {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .section-title {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .consultations-section,
+        .appointments-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .consultation-item,
+        .appointment-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .consultation-item strong,
+        .appointment-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .consultation-item .detail,
+        .appointment-item .detail {
+            color: #666;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>🏥 MediAI Dashboard</h1>
+        <div class="user-info">
+            <span class="user-email" id="userEmailDisplay">Loading...</span>
+            <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2>Welcome to Your Health Dashboard 👋</h2>
+            <p>Track your consultations, manage appointments, and monitor your health journey all in one place.</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card consultations">
+                <div class="label">📊 Total Consultations</div>
+                <div class="number" id="consultationCount">0</div>
+            </div>
+            <div class="stat-card appointments">
+                <div class="label">📅 Upcoming Appointments</div>
+                <div class="number" id="appointmentCount">0</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="consult_new.html" class="action-btn">
+                <div class="icon">💊</div>
+                <div class="text">New Consultation</div>
+                <div class="description">Check your symptoms</div>
+            </a>
+            <a href="#appointments" class="action-btn">
+                <div class="icon">📅</div>
+                <div class="text">Book Appointment</div>
+                <div class="description">Schedule with a doctor</div>
+            </a>
+            <a href="#chatbot" class="action-btn">
+                <div class="icon">💬</div>
+                <div class="text">Health Chatbot</div>
+                <div class="description">Ask health questions</div>
+            </a>
+        </div>
+
+        <!-- Recent Consultations -->
+        <div class="consultations-section">
+            <h3 class="section-title">📋 Recent Consultations</h3>
+            <div id="consultationsContent" class="loading">
+                <span class="spinner"></span>
+                <span>Loading consultations...</span>
+            </div>
+        </div>
+
+        <!-- Appointments -->
+        <div class="appointments-section" id="appointments">
+            <h3 class="section-title">📅 Your Appointments</h3>
+            <div id="appointmentsContent" class="loading">
+                <span class="spinner"></span>
+                <span>Loading appointments...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let sessionId = localStorage.getItem('sessionId');
+        let userEmail = localStorage.getItem('userEmail');
+
+        // Redirect if not logged in
+        if (!sessionId) {
+            window.location.href = 'login.html';
+        }
+
+        // Display user email
+        document.getElementById('userEmailDisplay').textContent = userEmail || 'User';
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('sessionId');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        });
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                // Load dashboard stats
+                const dashResponse = await fetch(`/api/dashboard/${sessionId}`);
+                const dashData = await dashResponse.json();
+
+                if (dashData.success) {
+                    document.getElementById('consultationCount').textContent = dashData.total_consultations;
+                    document.getElementById('appointmentCount').textContent = dashData.total_appointments;
+                } else {
+                    throw new Error(dashData.message);
+                }
+
+                // Load appointments
+                const apptsResponse = await fetch(`/api/appointments/${sessionId}`);
+                const apptsData = await apptsResponse.json();
+
+                const appointmentsContent = document.getElementById('appointmentsContent');
+                if (apptsData.success && apptsData.appointments.length > 0) {
+                    appointmentsContent.innerHTML = apptsData.appointments.map(appt => `
+                        <div class="appointment-item">
+                            <strong>🏥 ${appt.doctor}</strong>
+                            <div class="detail"><strong>Specialization:</strong> ${appt.specialization}</div>
+                            <div class="detail"><strong>Date:</strong> ${appt.date}</div>
+                            <div class="detail"><strong>Time:</strong> ${appt.time}</div>
+                            <div class="detail"><strong>Status:</strong> <span style="color: #3c3; font-weight: 600;">${appt.status}</span></div>
+                        </div>
+                    `).join('');
+                } else {
+                    appointmentsContent.innerHTML = `
+                        <div class="empty-state">
+                            <div class="icon">📭</div>
+                            <p>No appointments yet. <a href="#" onclick="alert('Appointment booking coming soon!'); return false;" style="color: #667eea;">Book one now!</a></p>
+                        </div>
+                    `;
+                }
+
+                // Load consultations
+                const consultationsContent = document.getElementById('consultationsContent');
+                consultationsContent.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📊</div>
+                        <p>Start your first consultation to see results here. <a href="consult_new.html" style="color: #667eea;">Begin consultation</a></p>
+                    </div>
+                `;
+
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                document.getElementById('consultationsContent').innerHTML = '<p style="color: red;">Error loading consultations</p>';
+                document.getElementById('appointmentsContent').innerHTML = '<p style="color: red;">Error loading appointments</p>';
+            }
+        }
+
+        // Load data on page load
+        window.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>
