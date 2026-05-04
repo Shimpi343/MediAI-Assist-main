@@ -177,28 +177,6 @@
 </body>
 </html>
 
-        function showTypingIndicator() {
-            const messageDiv = document.createElement('div');
-            messageDiv.className = 'message bot';
-            messageDiv.id = 'typingIndicator';
-            
-            const contentDiv = document.createElement('div');
-            contentDiv.className = 'message-content typing';
-            contentDiv.innerHTML = '<span></span><span></span><span></span>';
-            
-            messageDiv.appendChild(contentDiv);
-            chatMessages.appendChild(messageDiv);
-            
-            scrollToBottom();
-        }
-
-        function removeTypingIndicator() {
-            const indicator = document.getElementById('typingIndicator');
-            if (indicator) {
-                indicator.remove();
-            }
-        }
-
         function scrollToBottom() {
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
