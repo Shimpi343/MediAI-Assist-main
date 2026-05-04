@@ -33,28 +33,39 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="brand"><div class="logo">AI</div><div>MediAI Assist</div></div>
-            <div class="nav"><span id="userEmailDisplay" style="color:var(--muted)">Loading...</span><a id="logoutBtn" class="link-button">Logout</a></div>
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="header">
+                <a href="index.html" class="brand">
+                    <div class="logo">AI</div>
+                    <span>MediAI</span>
+                </a>
+                <div class="nav">
+                    <span id="userEmailDisplay" style="color: var(--text-secondary); font-weight: 600;">Loading...</span>
+                    <a id="logoutBtn" class="btn btn-ghost btn-small">Logout</a>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <div class="container">
         <!-- Welcome Section -->
         <div class="welcome-section">
-            <h2>Welcome to Your Health Dashboard 👋</h2>
-            <p>Track your consultations, manage appointments, and monitor your health journey all in one place.</p>
+            <h1>Welcome to Your Dashboard 👋</h1>
+            <p>Track your consultations, manage appointments, and monitor your health journey.</p>
         </div>
 
         <!-- Stats Grid -->
-        <div class="grid cols-3 stats-grid">
-            <div class="card stat-card">
+        <div class="stats-grid">
+            <div class="card stat-card card-accent">
                 <div class="number" id="consultationCount">0</div>
                 <div class="label">Total Consultations</div>
             </div>
-            <div class="card stat-card">
+            <div class="card stat-card card-accent">
                 <div class="number" id="appointmentCount">0</div>
                 <div class="label">Upcoming Appointments</div>
             </div>
-            <div class="card stat-card">
+            <div class="card stat-card card-accent">
                 <div class="number" id="messagesCount">0</div>
                 <div class="label">Messages</div>
             </div>
@@ -62,36 +73,37 @@
 
         <!-- Action Buttons -->
         <div class="action-buttons">
-            <a href="consult_new.html" class="action-btn card">
+            <a href="consult_new.html" class="card action-card-btn hover-pop">
                 <div class="icon">💊</div>
-                <div class="text">New Consultation</div>
-                <div class="description">Check your symptoms</div>
+                <div class="title">New Consultation</div>
+                <div class="desc">Analyze symptoms and get predictions</div>
             </a>
-            <a href="#appointments" class="action-btn card">
+            <a href="#appointments" class="card action-card-btn hover-pop">
                 <div class="icon">📅</div>
-                <div class="text">Book Appointment</div>
-                <div class="description">Schedule with a doctor</div>
+                <div class="title">Book Appointment</div>
+                <div class="desc">Schedule with a healthcare professional</div>
             </a>
-            <a href="chatbot.html" class="action-btn card">
+            <a href="chatbot.html" class="card action-card-btn hover-pop">
                 <div class="icon">💬</div>
-                <div class="text">Health Chatbot</div>
-                <div class="description">Ask health questions</div>
+                <div class="title">Health Chatbot</div>
+                <div class="desc">Get instant health guidance</div>
             </a>
         </div>
 
         <!-- Recent Consultations -->
-        <div class="consultations-section">
-            <h3 class="section-title">📋 Recent Consultations</h3>
-            <div id="consultationsContent" class="loading">
-                <span class="spinner"></span>
-                <span>Loading consultations...</span>
+        <div class="section">
+            <h3>📋 Recent Consultations</h3>
+            <div id="consultationsContent" class="empty-state">
+                <div class="icon">📊</div>
+                <p>Start your first consultation to see results here.</p>
+                <a href="consult_new.html" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Begin Consultation</a>
             </div>
         </div>
 
         <!-- Appointments -->
-        <div class="appointments-section" id="appointments">
-            <h3 class="section-title">📅 Your Appointments</h3>
-            <div id="appointmentsContent" class="loading">
+        <div class="section" id="appointments">
+            <h3>📅 Your Appointments</h3>
+            <div id="appointmentsContent" class="empty-state">
                 <span class="spinner"></span>
                 <span>Loading appointments...</span>
             </div>
