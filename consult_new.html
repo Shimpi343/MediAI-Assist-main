@@ -4,267 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Symptom Consultation - MediAI</title>
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
-        }
-
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            font-size: 1.1em;
-            opacity: 0.9;
-        }
-
-        .content {
-            padding: 40px;
-        }
-
-        .form-group {
-            margin-bottom: 30px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 1.2em;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .symptoms-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .symptom-card {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            background: #f5f5f5;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .symptom-card:hover {
-            background: #e8e8ff;
-            border-color: #667eea;
-        }
-
-        .symptom-card input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            margin-right: 10px;
-            cursor: pointer;
-        }
-
-        .symptom-card label {
-            margin: 0;
-            cursor: pointer;
-            font-size: 0.95em;
-            font-weight: 500;
-        }
-
-        .selected-symptoms {
-            background: #f0f4ff;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 20px;
-            min-height: 50px;
-            border: 2px solid #667eea;
-        }
-
-        .selected-symptoms strong {
-            color: #667eea;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 100px;
-            padding: 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 1em;
-            resize: vertical;
-            transition: border-color 0.3s ease;
-        }
-
-        textarea:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        button {
-            flex: 1;
-            padding: 15px 30px;
-            font-size: 1.1em;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .btn-submit {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-reset {
-            background: #f5f5f5;
-            color: #333;
-            border: 2px solid #e0e0e0;
-        }
-
-        .btn-reset:hover {
-            background: #e8e8e8;
-        }
-
-        .loading-indicator {
-            display: none;
-            text-align: center;
-            padding: 20px;
-            color: #667eea;
-            font-weight: 600;
-        }
-
-        .spinner {
-            display: inline-block;
-            width: 30px;
-            height: 30px;
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-right: 10px;
-            vertical-align: middle;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .results-section {
-            display: none;
-            margin-top: 30px;
-            padding: 20px;
-            background: #f0f4ff;
-            border-radius: 10px;
-            border-left: 5px solid #667eea;
-        }
-
-        .results-section h3 {
-            color: #667eea;
-            margin-bottom: 15px;
-        }
-
-        .result-item {
-            background: white;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-
-        .result-item strong {
-            color: #764ba2;
-        }
-
-        .confidence {
-            display: inline-block;
-            background: #667eea;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            margin-top: 10px;
-        }
-
-        .error {
-            background: #fee;
-            border: 2px solid #f88;
-            color: #c33;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-            display: none;
-        }
-
-        @media (max-width: 600px) {
-            .header h1 {
-                font-size: 1.8em;
-            }
-
-            .symptoms-container {
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            }
-
-            .button-group {
-                flex-direction: column;
-            }
-        }
+        .container > .card{padding:0;overflow:visible}
+        .header{padding:28px 24px}
+        .content{padding:28px}
+        .symptom-card{padding:12px;border-radius:10px;border:1px solid #f1f5f9}
+        .selected-symptoms{border:1px solid #e6eefc}
+        .btn-submit{padding:12px;border-radius:10px}
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>💊 Smart Symptom Checker</h1>
-            <p>Describe your symptoms and get an AI-powered diagnosis assessment</p>
+            <div class="brand"><div class="logo">AI</div><div>MediAI Assist</div></div>
+            <div class="nav"><a href="dashboard.html" class="btn">Dashboard</a><a href="chatbot.html" class="btn btn-ghost">Chatbot</a></div>
         </div>
 
-        <div class="content">
-            <form id="diagnosisForm">
+        <div class="card">
+            <div class="header">
+                <h1>💊 Smart Symptom Checker</h1>
+                <p>Describe your symptoms and get an AI-powered diagnosis assessment</p>
+            </div>
+            <div class="content">
+                <form id="diagnosisForm">
                 <!-- Error Message -->
                 <div id="errorMessage" class="error"></div>
 
