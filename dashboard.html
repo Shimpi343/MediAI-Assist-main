@@ -176,11 +176,27 @@
         </div>
     </div>
 
+
+    <div class="dashboard-header">
+        <div class="container" style="padding: 0 24px;">
+            <div class="header">
+                <a href="index.html" class="brand">
+                    <div class="logo">AI</div>
+                    <span>MediAI</span>
+                </a>
+                <div class="nav">
+                    <span id="userEmailDisplay" style="color: rgba(255,255,255,0.9); font-weight: 600;">Loading...</span>
+                    <a id="logoutBtn" class="btn btn-ghost btn-small" style="color: white; border-color: rgba(255,255,255,0.3);">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <!-- Welcome Section -->
         <div class="welcome-section">
-            <h1>Welcome to Your Dashboard 👋</h1>
-            <p>Track your consultations, manage appointments, and monitor your health journey.</p>
+            <h1>Welcome Back, Doctor! 👋</h1>
+            <p>Here's an overview of your consultations, appointments, and health management activities.</p>
         </div>
 
         <!-- Stats Grid -->
@@ -201,28 +217,28 @@
 
         <!-- Action Buttons -->
         <div class="action-buttons">
-            <a href="consult_new.html" class="card action-card-btn hover-pop">
+            <a href="consult_new.html" class="card action-card-btn">
                 <div class="icon">💊</div>
                 <div class="title">New Consultation</div>
                 <div class="desc">Analyze symptoms and get predictions</div>
             </a>
-            <a href="#appointments" class="card action-card-btn hover-pop">
+            <a href="#appointments" class="card action-card-btn">
                 <div class="icon">📅</div>
                 <div class="title">Book Appointment</div>
-                <div class="desc">Schedule with a healthcare professional</div>
+                <div class="desc">Schedule with healthcare professional</div>
             </a>
-            <a href="chatbot.html" class="card action-card-btn hover-pop">
+            <a href="chatbot.html" class="card action-card-btn">
                 <div class="icon">💬</div>
                 <div class="title">Health Chatbot</div>
-                <div class="desc">Get instant health guidance</div>
+                <div class="desc">Get instant AI health guidance</div>
             </a>
         </div>
 
         <!-- Recent Consultations -->
         <div class="section">
-            <h3>📋 Recent Consultations</h3>
+            <h3>Recent Consultations</h3>
             <div id="consultationsContent" class="empty-state">
-                <div class="icon">📊</div>
+                <span class="icon">📊</span>
                 <p>Start your first consultation to see results here.</p>
                 <a href="consult_new.html" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Begin Consultation</a>
             </div>
@@ -230,15 +246,14 @@
 
         <!-- Appointments -->
         <div class="section" id="appointments">
-            <h3>📅 Your Appointments</h3>
+            <h3>Your Appointments</h3>
             <div id="appointmentsContent" class="empty-state">
-                <div class="icon">📭</div>
+                <span class="icon">📭</span>
                 <p>No appointments scheduled yet.</p>
-                <a href="#" onclick="showToast('Appointment booking coming soon', {type:'info'}); return false;" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Book Now</a>
+                <a href="#" onclick="showToast('Appointment booking coming soon', {type:'info'}); return false;" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Book Appointment</a>
             </div>
         </div>
     </div>
-
     <script src="assets/js/ui.js"></script>
     <script>
         let sessionId = localStorage.getItem('sessionId');
