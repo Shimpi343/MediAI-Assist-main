@@ -51,7 +51,7 @@
         .welcome-section p { color: var(--text-secondary); margin-top: 8px; position: relative; z-index: 1; font-size: 15px; max-width: 720px; }
 
         /* Stats Grid */
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
         .stats-grid .stat-card { position: relative; overflow: hidden; }
         .stats-grid .stat-card::after {
             content: '';
@@ -67,12 +67,12 @@
         .stats-grid .stat-card:hover::after { transform: translate(-30px, 30px); }
 
         /* Action Buttons */
-        .action-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+        .action-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
         .action-card-btn { 
             display: flex; 
             flex-direction: column; 
-            gap: 10px; 
-            padding: 20px; 
+            gap: 8px; 
+            padding: 18px; 
             text-decoration: none; 
             color: var(--text-primary); 
             transition: var(--transition);
@@ -81,7 +81,7 @@
             border: 2px solid var(--border);
             background: var(--surface);
             border-radius: var(--radius-lg);
-            min-height: 158px;
+            min-height: 142px;
         }
         .action-card-btn::before {
             content: '';
@@ -100,9 +100,9 @@
             border-color: var(--primary);
         }
         .action-card-btn:hover::before { opacity: 1; }
-        .action-card-btn .icon { font-size: 36px; transition: var(--transition); position: relative; z-index: 1; }
+        .action-card-btn .icon { font-size: 34px; transition: var(--transition); position: relative; z-index: 1; }
         .action-card-btn:hover .icon { transform: scale(1.15) rotate(-5deg); }
-        .action-card-btn .title { font-weight: 800; font-size: 18px; position: relative; z-index: 1; }
+        .action-card-btn .title { font-weight: 800; font-size: 17px; position: relative; z-index: 1; }
         .action-card-btn .desc { color: var(--text-secondary); font-size: 14px; position: relative; z-index: 1; }
 
         /* Sections */
@@ -182,23 +182,23 @@
     <div class="container">
         <!-- Welcome Section -->
         <div class="welcome-section">
-            <h1>Welcome Back, Doctor! 👋</h1>
-            <p>Here's an overview of your consultations, appointments, and health management activities.</p>
+            <h1>Welcome Back 👋</h1>
+            <p>Here’s your personal health dashboard for reports, visits, and AI support.</p>
         </div>
 
         <!-- Stats Grid -->
         <div class="stats-grid">
             <div class="card stat-card card-accent">
                 <div class="number" id="consultationCount">0</div>
-                <div class="label">Total Consultations</div>
+                <div class="label">Health Reports</div>
             </div>
             <div class="card stat-card card-accent">
                 <div class="number" id="appointmentCount">0</div>
-                <div class="label">Upcoming Appointments</div>
+                <div class="label">Upcoming Visits</div>
             </div>
             <div class="card stat-card card-accent">
                 <div class="number" id="messagesCount">0</div>
-                <div class="label">Messages</div>
+                <div class="label">AI Messages</div>
             </div>
         </div>
 
@@ -206,38 +206,38 @@
         <div class="action-buttons">
             <a href="consult_new.html" class="card action-card-btn">
                 <div class="icon">💊</div>
-                <div class="title">New Consultation</div>
-                <div class="desc">Analyze symptoms and get predictions</div>
+                <div class="title">My Reports</div>
+                <div class="desc">Review symptom checks and health summaries</div>
             </a>
             <a href="#appointments" class="card action-card-btn">
                 <div class="icon">📅</div>
-                <div class="title">Book Appointment</div>
-                <div class="desc">Schedule with healthcare professional</div>
+                <div class="title">Book a Visit</div>
+                <div class="desc">Schedule your next healthcare visit</div>
             </a>
             <a href="chatbot.html" class="card action-card-btn">
                 <div class="icon">💬</div>
-                <div class="title">Health Chatbot</div>
-                <div class="desc">Get instant AI health guidance</div>
+                <div class="title">AI Support</div>
+                <div class="desc">Get quick answers about symptoms</div>
             </a>
         </div>
 
         <!-- Recent Consultations -->
         <div class="section">
-            <h3>Recent Consultations</h3>
+            <h3>My Health Reports</h3>
             <div id="consultationsContent" class="empty-state">
                 <span class="icon">📊</span>
-                <p>Start your first consultation to see results here.</p>
-                <a href="consult_new.html" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Begin Consultation</a>
+                <p>Your symptom checks and health summaries will appear here.</p>
+                <a href="consult_new.html" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Start Checkup</a>
             </div>
         </div>
 
         <!-- Appointments -->
         <div class="section" id="appointments">
-            <h3>Your Appointments</h3>
+            <h3>My Upcoming Visits</h3>
             <div id="appointmentsContent" class="empty-state">
                 <span class="icon">📭</span>
-                <p>No appointments scheduled yet.</p>
-                <a href="#" onclick="showToast('Appointment booking coming soon', {type:'info'}); return false;" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Book Appointment</a>
+                <p>No visits scheduled yet.</p>
+                <a href="#" onclick="showToast('Appointment booking coming soon', {type:'info'}); return false;" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Book a Visit</a>
             </div>
         </div>
     </div>
