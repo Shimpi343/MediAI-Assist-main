@@ -64,7 +64,7 @@ label{display:block;font-weight:700;margin-bottom:10px;color:var(--text-primary)
 
 /* Stats Card */
 .stat-card{display:flex;flex-direction:column;gap:14px;padding:24px;background:linear-gradient(135deg,var(--surface),var(--surface-alt));border-radius:var(--radius-lg);border:2px solid var(--border);transition:var(--transition)}
-.stat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.stat-card:hover{transform:translateY(-8px) perspective(600px) rotateX(2deg) rotateY(2deg);box-shadow:var(--shadow-lg);border-color:var(--primary)}
 .stat-card .number{font-size:38px;font-weight:900;color:var(--primary);letter-spacing:-1px}
 .stat-card .label{color:var(--text-secondary);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
 
