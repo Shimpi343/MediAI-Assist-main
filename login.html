@@ -3,86 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - MediAI-Assist</title>
+    <title>Sign In - MediAI Assist</title>
     <link rel="stylesheet" href="assets/css/theme.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Page specific adjustments */
-        .login-container{max-width:480px;margin:28px auto;padding:26px;border-radius:12px}
-        input[type="email"],input[type="password"]{width:100%;padding:12px;border:1px solid #e6e9ef;border-radius:8px}
-        .remember-forgot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-        .login-btn{width:100%;padding:12px;border-radius:10px}
+        .auth-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+        .auth-form { display: flex; flex-direction: column; justify-content: center; padding: 60px 40px; }
+        .auth-visual { background: linear-gradient(135deg, var(--primary-light), var(--secondary-light)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .auth-visual .icon { font-size: 120px; margin-bottom: 24px; }
+        .auth-visual h2 { color: var(--primary); text-align: center; margin-bottom: 12px; }
+        .auth-visual p { color: var(--text-secondary); text-align: center; max-width: 80%; }
+        .auth-form h1 { font-size: 32px; margin-bottom: 8px; }
+        .auth-form > p { color: var(--text-secondary); margin-bottom: 32px; }
+        .form-group { margin-bottom: 20px; }
+        .checkbox-group { display: flex; gap: 8px; align-items: center; }
+        .checkbox-group input { width: 18px; height: 18px; cursor: pointer; }
+        .remember-forgot { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 14px; }
+        .remember-forgot a { color: var(--primary); }
+        .divider { text-align: center; color: var(--text-secondary); margin: 24px 0; }
+        .signup-link { text-align: center; }
+        .signup-link a { color: var(--primary); font-weight: 700; }
+        @media(max-width: 968px) { .auth-page { grid-template-columns: 1fr; } .auth-visual { display: none; } .auth-form { padding: 40px 24px; } }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="brand"><div class="logo">AI</div><div>MediAI Assist</div></div>
-            <div class="nav"><a href="index_new.html" class="btn">Home</a><a href="register.html" class="btn btn-primary">Register</a></div>
-        </div>
+    <div class="auth-page">
+        <!-- Form Side -->
+        <div class="auth-form">
+            <div>
+                <a href="index.html" class="brand" style="margin-bottom: 40px;">
+                    <div class="logo">AI</div>
+                    <span>MediAI</span>
+                </a>
 
-        <div class="card login-container card-hero">
-        <div class="login-header">
-            <h1>🏥 MediAI</h1>
-            <p>Welcome Back - Sign In to Your Account</p>
-        </div>
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account to continue</p>
 
-        <form id="loginForm">
-            <div id="errorMessage" class="error-message"></div>
-            <div id="successMessage" class="success-message"></div>
+                <form id="loginForm">
+                    <div id="errorMessage" style="background: #fee2e2; color: var(--danger); padding: 12px 14px; border-radius: var(--radius); margin-bottom: 20px; display: none; font-weight: 600;"></div>
 
-            <div class="form-group">
-                <label for="email">📧 Email Address</label>
-                <input 
-                    class="input"
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    placeholder="your.email@example.com"
-                    required
-                />
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input class="input" type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input class="input" type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <label for="rememberMe" style="margin: 0; cursor: pointer;">Remember me</label>
+                        </div>
+                        <a href="#" onclick="showToast('Password reset coming soon', {type:'info'}); return false;">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 20px;" id="loginBtn">Sign In</button>
+                </form>
+
+                <div class="divider">New to MediAI?</div>
+                <div class="signup-link"><a href="register.html">Create an account →</a></div>
             </div>
-
-            <div class="form-group">
-                <label for="password">🔐 Password</label>
-                <input 
-                    class="input"
-                    type="password" 
-                    id="password" 
-                    name="password" 
-                    placeholder="Enter your password"
-                    required
-                />
-            </div>
-
-            <div class="remember-forgot">
-                <div class="checkbox-group">
-                    <input type="checkbox" id="rememberMe" name="rememberMe">
-                    <label for="rememberMe" style="margin: 0; font-weight: 400;">Remember me</label>
-                </div>
-                <a href="#" onclick="alert('Password reset feature coming soon!'); return false;">Forgot password?</a>
-            </div>
-
-            <div id="loadingSpinner" style="display:none;margin-bottom:12px">
-                <span class="skeleton" style="width:120px;height:14px;border-radius:8px;display:inline-block"></span>
-                <span style="margin-left:10px;color:var(--muted);">Signing in...</span>
-            </div>
-
-            <button type="submit" class="btn-primary" id="loginBtn">
-                🚀 Sign In
-            </button>
-        </form>
-
-        <div class="divider">
-            <span>New to MediAI?</span>
         </div>
 
-        <div class="signup-link">
-            Don't have an account? <a href="register.html">Create one now</a>
+        <!-- Visual Side -->
+        <div class="auth-visual">
+            <div class="icon">🔐</div>
+            <h2>Secure Access</h2>
+            <p>Your medical data is protected with enterprise-grade encryption</p>
+            <p style="font-size: 13px; margin-top: 24px; opacity: 0.8;">Sign in to access your consultations, appointments, and health records.</p>
         </div>
-        </div>
-
-        <div class="footer">© 2024 MediAI • For informational use only</div>
     </div>
 
     <script src="assets/js/ui.js"></script>
@@ -90,66 +82,47 @@
         const form = document.getElementById('loginForm');
         const loginBtn = document.getElementById('loginBtn');
         const errorMessage = document.getElementById('errorMessage');
-        const successMessage = document.getElementById('successMessage');
-        const loadingSpinner = document.getElementById('loadingSpinner');
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-
-            // Hide previous messages
             errorMessage.style.display = 'none';
-            successMessage.style.display = 'none';
 
             const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
             const rememberMe = document.getElementById('rememberMe').checked;
 
             if (!email || !password) {
-                showToast('Please fill in all fields', {type:'error', duration:2400});
+                showToast('Please fill in all fields', {type:'error'});
                 return;
             }
 
-            // Show loading state
             loginBtn.disabled = true;
-            loadingSpinner.style.display = 'block';
-
             try {
                 const response = await fetch('/api/login', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        email: email,
-                        password: password
-                    })
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({email, password})
                 });
 
                 const data = await response.json();
 
                 if (data.success) {
-                    // Store session info
                     localStorage.setItem('sessionId', data.sessionId);
                     localStorage.setItem('userEmail', email);
-                    
                     if (rememberMe) {
                         localStorage.setItem('rememberMe', 'true');
                     }
-
-                    showToast(data.message || 'Login successful', {type:'success', duration:1400});
-                    // Redirect after brief pause
+                    showToast(data.message || 'Login successful!', {type:'success', duration:1400});
                     setTimeout(() => window.location.href = 'dashboard.html', 1000);
                 } else {
                     throw new Error(data.message || 'Login failed');
                 }
             } catch (error) {
-                showToast(error.message || 'Login failed', {type:'error', duration:3600});
+                showToast(error.message, {type:'error'});
                 loginBtn.disabled = false;
-                loadingSpinner.style.display = 'none';
             }
         });
 
-        // Check if user is already logged in
         window.addEventListener('DOMContentLoaded', () => {
             const sessionId = localStorage.getItem('sessionId');
             if (sessionId) {
