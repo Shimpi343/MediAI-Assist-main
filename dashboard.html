@@ -8,17 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         .container{max-width:1200px;margin:28px auto;padding:0 20px}
-        .welcome-section{padding:22px}
+        .header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+        .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+        .logo{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:white;padding:10px;border-radius:10px;font-weight:800}
+        .welcome-section{padding:22px 0}
         .stats-grid{margin-top:18px}
-        .stat-card{border-left:5px solid var(--accent)}
-        .action-btn{padding:18px;border-radius:12px}
+        .action-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+        @media(max-width:880px){.action-buttons{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:520px){.action-buttons{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <div class="brand"><div class="logo">AI</div><div>MediAI Assist</div></div>
-            <div class="nav"><span id="userEmailDisplay" style="color:var(--muted)">Loading...</span><a id="logoutBtn" class="btn btn-ghost">Logout</a></div>
+            <div class="nav"><span id="userEmailDisplay" style="color:var(--muted)">Loading...</span><a id="logoutBtn" class="link-button">Logout</a></div>
         </div>
         <!-- Welcome Section -->
         <div class="welcome-section">
@@ -27,30 +31,34 @@
         </div>
 
         <!-- Stats Grid -->
-        <div class="stats-grid">
-            <div class="stat-card consultations">
-                <div class="label">📊 Total Consultations</div>
+        <div class="grid cols-3 stats-grid">
+            <div class="card stat-card">
                 <div class="number" id="consultationCount">0</div>
+                <div class="label">Total Consultations</div>
             </div>
-            <div class="stat-card appointments">
-                <div class="label">📅 Upcoming Appointments</div>
+            <div class="card stat-card">
                 <div class="number" id="appointmentCount">0</div>
+                <div class="label">Upcoming Appointments</div>
+            </div>
+            <div class="card stat-card">
+                <div class="number" id="messagesCount">0</div>
+                <div class="label">Messages</div>
             </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="action-buttons">
-            <a href="consult_new.html" class="action-btn">
+            <a href="consult_new.html" class="action-btn card">
                 <div class="icon">💊</div>
                 <div class="text">New Consultation</div>
                 <div class="description">Check your symptoms</div>
             </a>
-            <a href="#appointments" class="action-btn">
+            <a href="#appointments" class="action-btn card">
                 <div class="icon">📅</div>
                 <div class="text">Book Appointment</div>
                 <div class="description">Schedule with a doctor</div>
             </a>
-            <a href="chatbot.html" class="action-btn">
+            <a href="chatbot.html" class="action-btn card">
                 <div class="icon">💬</div>
                 <div class="text">Health Chatbot</div>
                 <div class="description">Ask health questions</div>
