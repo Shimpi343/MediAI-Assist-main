@@ -3,77 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Symptom Consultation - MediAI</title>
+    <title>Smart Symptom Checker - MediAI</title>
     <link rel="stylesheet" href="assets/css/theme.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        .container > .card{padding:0;overflow:visible}
-        .header{padding:28px 24px}
-        .content{padding:28px}
-        .symptom-card{padding:12px;border-radius:10px;border:1px solid #f1f5f9}
-        .selected-symptoms{border:1px solid #e6eefc}
-        .btn-submit{padding:12px;border-radius:10px}
+        body { background: var(--bg); }
+        .navbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .hero-section { background: linear-gradient(135deg, var(--primary-light), var(--secondary-light)); padding: 48px 24px; text-align: center; border-bottom: 1px solid var(--border); }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero-content h1 { font-size: 36px; color: var(--text-primary); margin-bottom: 12px; }
+        .hero-content p { font-size: 16px; color: var(--text-secondary); }
+        .main-container { max-width: 1000px; margin: 40px auto; padding: 0 24px; }
+        .form-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .form-section h2 { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 24px; }
+        .symptoms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-height: 600px; overflow-y: auto; padding-right: 12px; }
+        .symptom-checkbox { display: flex; align-items: center; }
+        .symptom-checkbox input { margin-right: 10px; width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary); }
+        .symptom-checkbox label { cursor: pointer; display: flex; align-items: center; flex: 1; }
+        .form-actions { display: flex; gap: 12px; margin-top: 28px; }
+        .btn-submit { padding: 14px 28px; font-size: 15px; font-weight: 600; }
+        .btn-reset { padding: 14px 28px; font-size: 15px; font-weight: 600; background: var(--surface-alt); color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-reset:hover { background: var(--surface); }
+        .info-section { background: var(--surface-alt); padding: 24px; border-radius: var(--radius-lg); }
+        .info-section h3 { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+        .info-item { display: flex; gap: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
+        .info-item:last-child { margin-bottom: 0; }
+        .info-icon { flex-shrink: 0; font-size: 20px; }
+        .selected-info { background: var(--surface); padding: 16px; border-radius: var(--radius); margin-top: 16px; border-left: 4px solid var(--primary); }
+        .selected-info strong { color: var(--primary); }
+        .loading-indicator { display: none; text-align: center; padding: 40px; }
+        .spinner { display: inline-block; width: 40px; height: 40px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .results-section { display: none; margin-top: 40px; }
+        .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px; }
+        .result-card h3 { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; }
+        .result-value { font-size: 18px; font-weight: 700; color: var(--primary); margin: 12px 0; }
+        .confidence-bar { background: var(--surface-alt); height: 8px; border-radius: 4px; overflow: hidden; margin: 12px 0; }
+        .confidence-fill { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); transition: width 0.3s; }
+        .precautions-list { margin-top: 12px; padding-left: 24px; }
+        .precautions-list li { margin: 8px 0; color: var(--text-secondary); }
+        .disclaimer { background: var(--primary-light); border: 1px solid var(--primary); border-radius: var(--radius); padding: 16px; margin-top: 24px; font-size: 13px; color: var(--primary); }
+        @media(max-width: 968px) { 
+            .form-wrapper { grid-template-columns: 1fr; gap: 24px; }
+            .symptoms-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 28px; }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="brand"><div class="logo">AI</div><div>MediAI Assist</div></div>
-            <div class="nav"><a href="dashboard.html" class="btn">Dashboard</a><a href="chatbot.html" class="btn btn-ghost">Chatbot</a></div>
-        </div>
-
-        <div class="card">
-            <div class="header">
-                <h1>💊 Smart Symptom Checker</h1>
-                <p>Describe your symptoms and get an AI-powered diagnosis assessment</p>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <div class="logo">AI</div>
+                <span>MediAI</span>
+            </a>
+            <div class="nav">
+                <a href="dashboard.html" class="btn btn-ghost btn-small">Dashboard</a>
+                <a href="chatbot.html" class="btn btn-ghost btn-small">Chatbot</a>
             </div>
-            <div class="content">
-                <form id="diagnosisForm">
-                <!-- Error Message -->
-                <div id="errorMessage" class="error"></div>
+        </div>
+    </div>
 
-                <!-- Symptoms Selection -->
-                <div class="form-group">
-                    <label>🔍 Select Your Symptoms</label>
-                    <div class="symptoms-container" id="symptomsContainer"></div>
-                    <div class="selected-symptoms">
-                        <strong>Selected:</strong> <span id="selectedCount">0 symptoms selected</span>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>💊 Smart Symptom Checker</h1>
+            <p>Describe your symptoms and get an AI-powered initial assessment to help you understand your condition</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <form id="diagnosisForm">
+            <div class="form-wrapper">
+                <!-- Left: Form -->
+                <div class="form-section">
+                    <h2>🔍 Select Your Symptoms</h2>
+                    
+                    <div id="errorMessage" style="display: none; background: var(--danger-light); border: 1px solid var(--danger); color: var(--danger); padding: 12px; border-radius: var(--radius); margin-bottom: 16px;"></div>
+
+                    <div class="symptoms-grid" id="symptomsContainer"></div>
+
+                    <div class="selected-info">
+                        <strong id="selectedCount">0 symptoms selected</strong>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 24px;">
+                        <label style="font-weight: 600; margin-bottom: 12px; display: block;">📝 Additional Notes (Optional)</label>
+                        <textarea 
+                            id="additionalNotes" 
+                            placeholder="Describe your symptoms in detail, duration, severity, when they started, etc."
+                            style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: var(--radius); font-family: inherit; resize: vertical; min-height: 120px; outline: none; transition: var(--transition);"
+                            onkeyup="this.style.height = this.scrollHeight + 'px'"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                            🚀 Get Diagnosis
+                        </button>
+                        <button type="reset" class="btn btn-reset" id="resetBtn">
+                            ↻ Clear Form
+                        </button>
                     </div>
                 </div>
 
-                <!-- Additional Notes -->
-                <div class="form-group">
-                    <label for="additionalNotes">📝 Additional Notes (Optional)</label>
-                    <textarea id="additionalNotes" placeholder="Describe your symptoms in detail, duration, severity, etc."></textarea>
-                </div>
+                <!-- Right: Info Panel -->
+                <div class="info-section">
+                    <h3>ℹ️ How It Works</h3>
+                    <div class="info-item">
+                        <div class="info-icon">1️⃣</div>
+                        <div>
+                            <strong>Select Symptoms</strong>
+                            <div style="color: var(--text-secondary); font-size: 13px;">Choose all symptoms you're experiencing from the list</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">2️⃣</div>
+                        <div>
+                            <strong>Add Details</strong>
+                            <div style="color: var(--text-secondary); font-size: 13px;">Describe symptom duration, severity, and onset</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">3️⃣</div>
+                        <div>
+                            <strong>Get Assessment</strong>
+                            <div style="color: var(--text-secondary); font-size: 13px;">Receive AI-powered initial analysis</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">4️⃣</div>
+                        <div>
+                            <strong>Seek Professional Help</strong>
+                            <div style="color: var(--text-secondary); font-size: 13px;">Consult a healthcare professional for confirmation</div>
+                        </div>
+                    </div>
 
-                <!-- Buttons -->
-                <div class="button-group">
-                    <button type="submit" class="btn-submit" id="submitBtn">
-                        🚀 Get Diagnosis
-                    </button>
-                    <button type="reset" class="btn-reset" id="resetBtn">
-                        ↻ Clear Form
-                    </button>
+                    <div class="disclaimer" style="margin-top: 24px;">
+                        <strong>⚠️ Disclaimer:</strong> This assessment is for informational purposes only and should not replace professional medical advice. Always consult a healthcare professional for diagnosis and treatment.
+                    </div>
                 </div>
+            </div>
 
-                <!-- Loading Indicator -->
-                <div class="loading-indicator" id="loadingIndicator">
-                    <span class="spinner"></span>
-                    <span>Analyzing your symptoms...</span>
-                </div>
+            <!-- Loading Indicator -->
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="spinner"></div>
+                <p style="margin-top: 16px; color: var(--text-secondary);">Analyzing your symptoms...</p>
+            </div>
 
-                <!-- Results -->
-                <div class="results-section" id="resultsSection">
-                    <h3>📊 Diagnosis Results</h3>
-                    <div id="resultsContent"></div>
-                    <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
-                        ⚠️ This is for informational purposes only. Always consult a healthcare professional for medical advice.
-                    </p>
-                </div>
-            </form>
-        </div>
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <h2 style="margin-bottom: 24px;">📊 Diagnosis Results</h2>
+                <div id="resultsContent"></div>
+            </div>
+        </form>
     </div>
+
+    <script src="assets/js/ui.js"></script>
+    <script>
+        const symptomsList = [
+            'Fever', 'Cough', 'Shortness of Breath', 'Sore Throat',
+            'Headache', 'Fatigue', 'Dizziness', 'Nausea', 'Vomiting',
+            'Diarrhea', 'Stomach Pain', 'Body Ache', 'Chest Pain',
+            'Back Pain', 'Joint Pain', 'Skin Rash', 'Swelling', 'Itching',
+            'Loss of Taste', 'Loss of Smell', 'Runny Nose', 'Sneezing'
+        ];
+
+        let selectedSymptoms = [];
+
+        function displaySymptoms() {
+            const container = document.getElementById('symptomsContainer');
+            container.innerHTML = symptomsList.map(symptom => `
+                <div class="symptom-checkbox">
+                    <input type="checkbox" id="symptom-${symptom}" value="${symptom}" onchange="updateSelectedSymptoms()">
+                    <label for="symptom-${symptom}">${symptom}</label>
+                </div>
+            `).join('');
+        }
+
+        function updateSelectedSymptoms() {
+            selectedSymptoms = Array.from(
+                document.querySelectorAll('input[type="checkbox"]:checked')
+            ).map(cb => cb.value);
+
+            const countDisplay = selectedSymptoms.length === 0 
+                ? '0 symptoms selected' 
+                : `✓ ${selectedSymptoms.length} ${selectedSymptoms.length === 1 ? 'symptom' : 'symptoms'} selected`;
+            
+            document.getElementById('selectedCount').textContent = countDisplay;
+        }
+
+        document.getElementById('diagnosisForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.style.display = 'none';
+
+            if (selectedSymptoms.length === 0) {
+                errorDiv.textContent = '⚠️ Please select at least one symptom';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+
+            try {
+                const response = await fetch('/api/predict_disease', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({symptoms: selectedSymptoms})
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const confidence = (data.confidence * 100).toFixed(1);
+                    const resultsHTML = `
+                        <div class="result-card">
+                            <h3>🩺 Predicted Condition</h3>
+                            <div class="result-value">${data.disease}</div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-top: 12px;">
+                                <strong>Confidence Level:</strong> ${confidence}%
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: ${confidence}%"></div>
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <h3>⚠️ Severity Assessment</h3>
+                            <div class="result-value" style="color: ${data.severity === 'High' ? 'var(--danger)' : data.severity === 'Moderate' ? 'var(--warning)' : 'var(--success)'}">${data.severity}</div>
+                        </div>
+                        <div class="result-card">
+                            <h3>💊 Recommended Precautions</h3>
+                            <ul class="precautions-list">
+                                ${data.precautions.map(p => `<li>• ${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="disclaimer">
+                            <strong>⚠️ Important Disclaimer:</strong> This assessment is for informational purposes only. It should not be used as a substitute for professional medical advice, diagnosis, or treatment. Please consult a healthcare professional for a proper evaluation.
+                        </div>
+                    `;
+
+                    document.getElementById('resultsContent').innerHTML = resultsHTML;
+                    document.getElementById('resultsSection').style.display = 'block';
+                } else {
+                    throw new Error(data.message || 'Failed to get diagnosis');
+                }
+            } catch (error) {
+                errorDiv.textContent = '❌ Error: ' + error.message;
+                errorDiv.style.display = 'block';
+            } finally {
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('loadingIndicator').style.display = 'none';
+            }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            selectedSymptoms = [];
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.getElementById('selectedCount').textContent = '0 symptoms selected';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        });
+
+        window.addEventListener('DOMContentLoaded', displaySymptoms);
+    </script>
+</body>
+</html>
 
     <script>
         const symptomsList = [
