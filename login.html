@@ -21,7 +21,7 @@
             <div class="nav"><a href="index_new.html" class="btn">Home</a><a href="register.html" class="btn btn-primary">Register</a></div>
         </div>
 
-        <div class="card login-container">
+        <div class="card login-container card-hero">
         <div class="login-header">
             <h1>🏥 MediAI</h1>
             <p>Welcome Back - Sign In to Your Account</p>
@@ -34,23 +34,25 @@
             <div class="form-group">
                 <label for="email">📧 Email Address</label>
                 <input 
+                    class="input"
                     type="email" 
                     id="email" 
                     name="email" 
                     placeholder="your.email@example.com"
                     required
-                >
+                />
             </div>
 
             <div class="form-group">
                 <label for="password">🔐 Password</label>
                 <input 
+                    class="input"
                     type="password" 
                     id="password" 
                     name="password" 
                     placeholder="Enter your password"
                     required
-                >
+                />
             </div>
 
             <div class="remember-forgot">
@@ -61,12 +63,12 @@
                 <a href="#" onclick="alert('Password reset feature coming soon!'); return false;">Forgot password?</a>
             </div>
 
-            <div class="loading" id="loadingSpinner">
-                <span class="spinner"></span>
-                <span>Signing in...</span>
+            <div id="loadingSpinner" style="display:none;margin-bottom:12px">
+                <span class="skeleton" style="width:120px;height:14px;border-radius:8px;display:inline-block"></span>
+                <span style="margin-left:10px;color:var(--muted);">Signing in...</span>
             </div>
 
-            <button type="submit" class="login-btn" id="loginBtn">
+            <button type="submit" class="btn-primary" id="loginBtn">
                 🚀 Sign In
             </button>
         </form>
@@ -83,6 +85,7 @@
         <div class="footer">© 2024 MediAI • For informational use only</div>
     </div>
 
+    <script src="assets/js/ui.js"></script>
     <script>
         const form = document.getElementById('loginForm');
         const loginBtn = document.getElementById('loginBtn');
@@ -102,8 +105,7 @@
             const rememberMe = document.getElementById('rememberMe').checked;
 
             if (!email || !password) {
-                errorMessage.textContent = '⚠️ Please fill in all fields';
-                errorMessage.style.display = 'block';
+                showToast('Please fill in all fields', {type:'error', duration:2400});
                 return;
             }
 
@@ -134,19 +136,14 @@
                         localStorage.setItem('rememberMe', 'true');
                     }
 
-                    successMessage.textContent = '✅ ' + data.message;
-                    successMessage.style.display = 'block';
-
-                    // Redirect after 1.5 seconds
-                    setTimeout(() => {
-                        window.location.href = 'dashboard.html';
-                    }, 1500);
+                    showToast(data.message || 'Login successful', {type:'success', duration:1400});
+                    // Redirect after brief pause
+                    setTimeout(() => window.location.href = 'dashboard.html', 1000);
                 } else {
                     throw new Error(data.message || 'Login failed');
                 }
             } catch (error) {
-                errorMessage.textContent = '❌ ' + error.message;
-                errorMessage.style.display = 'block';
+                showToast(error.message || 'Login failed', {type:'error', duration:3600});
                 loginBtn.disabled = false;
                 loadingSpinner.style.display = 'none';
             }
