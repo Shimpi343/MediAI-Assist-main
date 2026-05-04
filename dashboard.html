@@ -104,46 +104,41 @@
         <div class="section" id="appointments">
             <h3>📅 Your Appointments</h3>
             <div id="appointmentsContent" class="empty-state">
-                <span class="spinner"></span>
-                <span>Loading appointments...</span>
+                <div class="icon">📭</div>
+                <p>No appointments scheduled yet.</p>
+                <a href="#" onclick="showToast('Appointment booking coming soon', {type:'info'}); return false;" class="btn btn-primary" style="margin-top: 16px; display: inline-block;">Book Now</a>
             </div>
         </div>
     </div>
 
+    <script src="assets/js/ui.js"></script>
     <script>
         let sessionId = localStorage.getItem('sessionId');
         let userEmail = localStorage.getItem('userEmail');
 
-        // Redirect if not logged in
         if (!sessionId) {
             window.location.href = 'login.html';
         }
 
-        // Display user email
         document.getElementById('userEmailDisplay').textContent = userEmail || 'User';
 
-        // Logout functionality
         document.getElementById('logoutBtn').addEventListener('click', () => {
             localStorage.removeItem('sessionId');
             localStorage.removeItem('userEmail');
-            window.location.href = 'login.html';
+            showToast('Logged out successfully', {type:'success', duration:1200});
+            setTimeout(() => window.location.href = 'login.html', 800);
         });
 
-        // Load dashboard data
         async function loadDashboard() {
             try {
-                // Load dashboard stats
                 const dashResponse = await fetch(`/api/dashboard/${sessionId}`);
                 const dashData = await dashResponse.json();
 
                 if (dashData.success) {
                     document.getElementById('consultationCount').textContent = dashData.total_consultations;
                     document.getElementById('appointmentCount').textContent = dashData.total_appointments;
-                } else {
-                    throw new Error(dashData.message);
                 }
 
-                // Load appointments
                 const apptsResponse = await fetch(`/api/appointments/${sessionId}`);
                 const apptsData = await apptsResponse.json();
 
@@ -155,35 +150,15 @@
                             <div class="detail"><strong>Specialization:</strong> ${appt.specialization}</div>
                             <div class="detail"><strong>Date:</strong> ${appt.date}</div>
                             <div class="detail"><strong>Time:</strong> ${appt.time}</div>
-                            <div class="detail"><strong>Status:</strong> <span style="color: #3c3; font-weight: 600;">${appt.status}</span></div>
+                            <div class="detail"><strong>Status:</strong> <span style="color: var(--secondary); font-weight: 600;">${appt.status}</span></div>
                         </div>
                     `).join('');
-                } else {
-                    appointmentsContent.innerHTML = `
-                        <div class="empty-state">
-                            <div class="icon">📭</div>
-                            <p>No appointments yet. <a href="#" onclick="alert('Appointment booking coming soon!'); return false;" style="color: #667eea;">Book one now!</a></p>
-                        </div>
-                    `;
                 }
-
-                // Load consultations
-                const consultationsContent = document.getElementById('consultationsContent');
-                consultationsContent.innerHTML = `
-                    <div class="empty-state">
-                        <div class="icon">📊</div>
-                        <p>Start your first consultation to see results here. <a href="consult_new.html" style="color: #667eea;">Begin consultation</a></p>
-                    </div>
-                `;
-
             } catch (error) {
                 console.error('Error loading dashboard:', error);
-                document.getElementById('consultationsContent').innerHTML = '<p style="color: red;">Error loading consultations</p>';
-                document.getElementById('appointmentsContent').innerHTML = '<p style="color: red;">Error loading appointments</p>';
             }
         }
 
-        // Load data on page load
         window.addEventListener('DOMContentLoaded', loadDashboard);
     </script>
 </body>
