@@ -68,6 +68,13 @@ label{display:block;font-weight:700;margin-bottom:10px;color:var(--text-primary)
 .stat-card .number{font-size:38px;font-weight:900;color:var(--primary);letter-spacing:-1px}
 .stat-card .label{color:var(--text-secondary);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
 
+/* Stat Box (Homepage) */
+.stat-box{display:flex;flex-direction:column;gap:14px;padding:24px;background:linear-gradient(135deg,var(--surface),var(--surface-alt));border-radius:var(--radius-lg);border:2px solid var(--border);transition:var(--transition);position:relative;text-align:center}
+.stat-box:hover{transform:translateY(-8px) perspective(600px) rotateX(2deg) rotateY(2deg);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.stat-box .big-number{font-size:48px;font-weight:900;color:var(--primary);letter-spacing:-1px;transition:var(--transition)}
+.stat-box:hover .big-number{transform:scale(1.1)}
+.stat-box .stat-label{color:var(--text-secondary);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;transition:var(--transition)}
+
 /* Action Card */
 .action-card{display:flex;flex-direction:column;gap:14px;padding:28px;text-decoration:none;color:var(--text-primary);transition:var(--transition);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);position:relative;overflow:hidden}
 .action-card::after{content:'';position:absolute;top:0;right:0;width:100px;height:100px;background:radial-gradient(circle,rgba(0,102,204,0.1),transparent);transform:translate(50px,-50px);transition:var(--transition)}
