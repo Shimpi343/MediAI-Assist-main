@@ -71,90 +71,84 @@
     <!-- Navigation -->
     <div class="navbar">
         <div class="navbar-logo">
-            <span>🏥</span> AI Doctor Consultation
+            <div class="mark">AI</div>
+            MediAI Assist
         </div>
-        <div class="navbar-links">
-            <a href="#features">Features</a>
-            <a href="login.html" class="navbar-btn">Sign In</a>
-            <a href="register.html" class="navbar-btn" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin-left: 10px;">Register</a>
+        <div class="nav-actions">
+            <a href="#features" class="btn btn-ghost">Features</a>
+            <a href="login.html" class="btn btn-ghost">Sign In</a>
+            <a href="register.html" class="btn btn-primary">Register</a>
         </div>
     </div>
 
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Hero Section -->
-        <div class="hero">
-            <h1>🧠 Your AI-Powered Health Assistant</h1>
-            <p>Get instant, intelligent health assessments powered by machine learning. Professional diagnosis, premium features, production-ready system.</p>
-            <div class="cta-buttons">
-                <a href="consult_new.html" class="btn btn-primary">🚀 Get Started Now</a>
-                <a href="#features" class="btn btn-secondary">Explore Features</a>
+    <div class="page">
+        <div class="hero-grid">
+            <div class="hero-card hero">
+                <h1>AI-Powered Health Assistant for Professionals</h1>
+                <p>Instant, explainable disease predictions, 24/7 chatbot support and professional-grade reports — designed for clinicians and institutions.</p>
+                <div class="cta">
+                    <a href="consult_new.html" class="btn btn-primary">Get Started</a>
+                    <a href="#features" class="btn btn-ghost">Explore features</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat"><div class="value">10K+</div><div class="label">Consultations</div></div>
+                    <div class="stat"><div class="value">98%</div><div class="label">Accuracy</div></div>
+                    <div class="stat"><div class="value">50+</div><div class="label">Diseases</div></div>
+                </div>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-illustration">
+                    <!-- simple svg illustration -->
+                    <svg width="220" height="160" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="220" height="160" rx="10" fill="#fff"/>
+                        <g transform="translate(20,18)">
+                            <circle cx="56" cy="42" r="22" fill="#eef2ff" stroke="#c7d2fe"/>
+                            <rect x="100" y="8" width="86" height="18" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+                            <rect x="100" y="36" width="86" height="18" rx="6" fill="#fff" stroke="#e6eefc"/>
+                            <rect x="0" y="80" width="190" height="16" rx="6" fill="#fff" stroke="#e6eefc"/>
+                        </g>
+                    </svg>
+                </div>
+                <div style="font-weight:700;color:var(--accent)">Professional Reports</div>
+                <div style="color:var(--muted);font-size:13px;text-align:center">Download hospital-grade PDF reports with clear summaries for clinical use.</div>
             </div>
         </div>
 
-        <!-- Statistics -->
-        <div class="stats">
-            <div class="stat-item">
-                <div class="stat-number">10K+</div>
-                <div class="stat-label">Consultations</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">98%</div>
-                <div class="stat-label">Accuracy</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">50+</div>
-                <div class="stat-label">Diseases</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">24/7</div>
-                <div class="stat-label">Available</div>
-            </div>
-        </div>
-
-        <!-- Features Section -->
-        <div id="features">
-            <h2 style="text-align: center; color: white; font-size: 36px; margin-bottom: 50px;">
-                ✨ Premium Features
-            </h2>
+        <section id="features" style="margin-top:40px">
+            <h2 style="text-align:center;color:#0f172a;font-size:24px;margin-bottom:18px">Premium Features</h2>
             <div class="features">
                 <div class="feature-card">
                     <div class="feature-icon">🤖</div>
-                    <h3>AI Disease Prediction</h3>
-                    <p>Machine learning models predict diseases with 87%+ confidence scores. Get top 3 possible conditions instantly.</p>
+                    <div class="feature-content"><h3>AI Disease Prediction</h3><p>Top-3 predictions with confidence and severity scoring, suitable for triage and records.</p></div>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">💬</div>
-                    <h3>Smart Chatbot</h3>
-                    <p>Chat with our AI health assistant 24/7. Ask health questions, get personalized advice, and book appointments.</p>
+                    <div class="feature-content"><h3>Smart Chatbot</h3><p>24/7 assistant with symptom-guided responses and appointment suggestions.</p></div>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📊</div>
-                    <h3>Analytics Dashboard</h3>
-                    <p>Track your health history with interactive charts, disease distribution, and personalized trends over time.</p>
+                    <div class="feature-content"><h3>Analytics Dashboard</h3><p>Clinical trends, disease distribution and recent consultations visualised clearly.</p></div>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🧾</div>
-                    <h3>Professional Reports</h3>
-                    <p>Download hospital-grade PDF reports with patient info, diagnosis, precautions, and doctor recommendations.</p>
+                    <div class="feature-content"><h3>Professional Reports</h3><p>PDFs with patient, diagnosis, and recommended next steps—formatted for records.</p></div>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📅</div>
-                    <h3>Appointment Booking</h3>
-                    <p>Schedule consultations with verified doctors. Choose date/time, manage appointments, and track status in real-time.</p>
+                    <div class="feature-content"><h3>Appointment Booking</h3><p>Book, reschedule and manage visits with verified clinicians.</p></div>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🔐</div>
-                    <h3>Secure Accounts</h3>
-                    <p>Password-protected user profiles with consultation history, appointment tracking, and personal health records.</p>
+                    <div class="feature-content"><h3>Secure Accounts</h3><p>Hashed passwords, sessions and user privacy designed for real deployments.</p></div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Footer -->
         <div class="footer">
-            <p>🏥 AI-Powered Doctor Consultation System © 2024 | Premium Edition - Production Ready</p>
-            <p>⚠️ For educational and informational purposes. Always consult healthcare professionals for medical advice.</p>
+            <p>🏥 AI-Powered Doctor Consultation System © 2024 | Premium Edition</p>
+            <p style="margin-top:6px">For clinical reference only — always consult a healthcare professional.</p>
         </div>
     </div>
 </body>
