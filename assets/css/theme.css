@@ -38,25 +38,28 @@ p{color:var(--text-secondary);margin-bottom:14px;font-weight:500}
 .card.card-accent{border-left:5px solid var(--primary);background:linear-gradient(to right,rgba(15,118,110,0.03),transparent)}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:var(--radius);border:none;cursor:pointer;font-weight:700;transition:var(--transition);text-decoration:none;position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:var(--radius);border:none;cursor:pointer;font-weight:700;transition:var(--transition);text-decoration:none;position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1);color:#ffffff}
 .btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.2);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.4s,height 0.4s}
 .btn:active::before{width:300px;height:300px}
-.btn-primary{background:linear-gradient(135deg,var(--primary),#0d9488);color:white;box-shadow:0 8px 20px rgba(15,118,110,0.26)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,118,110,0.34)}
-.btn-secondary{background:linear-gradient(135deg,var(--secondary),#0284c7);color:white;box-shadow:0 8px 20px rgba(14,165,233,0.26)}
-.btn-secondary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(16,185,129,0.4)}
-.btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
-.btn-outline:hover{background:var(--primary-light);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--text-secondary)}
-.btn-ghost:hover{background:var(--surface-alt);transform:translateY(-2px)}
-.btn-small{padding:9px 16px;font-size:13px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#0d9488);color:#ffffff;box-shadow:0 8px 20px rgba(15,118,110,0.26)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,118,110,0.34);color:#ffffff}
+.btn-secondary{background:linear-gradient(135deg,var(--secondary),#0284c7);color:#ffffff;box-shadow:0 8px 20px rgba(14,165,233,0.26)}
+.btn-secondary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(16,185,129,0.4);color:#ffffff}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:#ffffff}
+.btn-outline:hover{background:var(--primary-light);transform:translateY(-2px);color:#ffffff}
+.btn-ghost{background:transparent;color:#e0e7ff}
+.btn-ghost:hover{background:var(--surface-alt);transform:translateY(-2px);color:#ffffff}
+.btn-small{padding:9px 16px;font-size:13px;color:#ffffff}
 
 /* Forms */
 .form-group{margin-bottom:22px}
 label{display:block;font-weight:700;margin-bottom:10px;color:var(--text-primary);font-size:14px}
-.input,.textarea,select{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:var(--radius);background:var(--surface-alt);font-size:14px;transition:var(--transition);font-family:inherit;font-weight:500}
-.input:focus,.textarea:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-light);background:var(--surface)}
+.input,.textarea,select{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:var(--radius);background:var(--surface-alt);font-size:14px;transition:var(--transition);font-family:inherit;font-weight:500;color:#e0e7ff}
+.input::placeholder,.textarea::placeholder{color:#8a94a3;opacity:1}
+.input:focus,.textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,89,0.1);background:var(--surface);color:#ffffff}
 .textarea{resize:vertical;min-height:120px}
+select{color:#e0e7ff}
+option{background:#0b1220;color:#e0e7ff}
 
 /* Badges */
 .badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,var(--primary-light),rgba(15,118,110,0.1));color:var(--primary);font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(15,118,110,0.12)}
