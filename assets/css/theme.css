@@ -69,13 +69,13 @@ option{background:#0b1220;color:#e0e7ff}
 /* Stats Card */
 .stat-card{display:flex;flex-direction:column;gap:10px;padding:18px;background:linear-gradient(135deg,var(--surface),var(--surface-alt));border-radius:var(--radius-lg);border:1px solid var(--border);transition:var(--transition);min-height:132px}
 .stat-card:hover{transform:translateY(-14px) rotateX(4deg) rotateY(4deg);box-shadow:var(--shadow-xl);border-color:var(--accent)}
-.stat-card .number{font-size:34px;font-weight:900;color:var(--primary);letter-spacing:-1px}
+.stat-card .number{font-size:34px;font-weight:900;color:#10b981;letter-spacing:-1px}
 .stat-card .label{color:var(--text-secondary);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
 
 /* Stat Box (Homepage) */
 .stat-box{display:flex;flex-direction:column;gap:10px;padding:18px;background:linear-gradient(135deg,var(--surface),var(--surface-alt));border-radius:var(--radius-lg);border:1px solid var(--border);transition:var(--transition);position:relative;text-align:center;min-height:132px}
 .stat-box:hover{transform:translateY(-14px) rotateX(4deg) rotateY(-3deg);box-shadow:var(--shadow-xl);border-color:var(--accent)}
-.stat-box .big-number{font-size:42px;font-weight:900;color:var(--primary);letter-spacing:-1px;transition:var(--transition)}
+.stat-box .big-number{font-size:42px;font-weight:900;color:#10b981;letter-spacing:-1px;transition:var(--transition)}
 .stat-box:hover .big-number{transform:scale(1.1)}
 .stat-box .stat-label{color:var(--text-secondary);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;transition:var(--transition)}
 
