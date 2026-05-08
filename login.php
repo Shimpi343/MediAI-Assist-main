@@ -47,6 +47,40 @@ session_start();
             background: rgba(8, 15, 24, 0.72);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
+            position: relative;
+            isolation: isolate;
+            perspective: 1400px;
+        }
+
+        .login-shell::before,
+        .login-shell::after {
+            content: '';
+            position: absolute;
+            inset: -18%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .login-shell::before {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 122, 89, 0.22), transparent 18%),
+                radial-gradient(circle at 78% 28%, rgba(6, 182, 212, 0.2), transparent 16%),
+                radial-gradient(circle at 50% 78%, rgba(168, 85, 247, 0.18), transparent 20%),
+                linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.03) 48%, transparent 100%);
+            filter: blur(8px);
+            animation: ambientDrift 18s ease-in-out infinite alternate;
+            transform: translateZ(-120px) scale(1.08);
+        }
+
+        .login-shell::after {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 88px 88px;
+            opacity: 0.28;
+            transform: rotateX(68deg) translateY(16%);
+            transform-origin: center;
+            animation: gridScroll 24s linear infinite;
         }
 
         .card {
@@ -55,6 +89,8 @@ session_start();
             display: flex;
             align-items: center;
             color: #f8fafc;
+            position: relative;
+            z-index: 1;
         }
 
         .card-inner {
@@ -200,6 +236,7 @@ session_start();
                 radial-gradient(circle at top right, rgba(255, 122, 89, 0.14), transparent 28%),
                 radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.12), transparent 26%),
                 linear-gradient(160deg, rgba(10, 16, 29, 0.96), rgba(5, 11, 21, 0.96));
+            z-index: 1;
         }
 
         .visual::before,
@@ -211,19 +248,23 @@ session_start();
         }
 
         .visual::before {
-            top: 10%;
+            top: 8%;
             right: 14%;
-            width: 260px;
-            height: 260px;
+            width: 290px;
+            height: 290px;
             background: radial-gradient(circle, rgba(255, 122, 89, 0.22), transparent 70%);
+            animation: orbFloat 10s ease-in-out infinite alternate;
         }
 
         .visual::after {
             left: -30px;
             bottom: 8%;
-            width: 220px;
-            height: 220px;
-            background: radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 70%);
+            width: 240px;
+            height: 240px;
+            background:
+                radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 70%),
+                conic-gradient(from 180deg, rgba(255, 255, 255, 0.12), transparent 26%, rgba(255, 122, 89, 0.12), transparent 64%, rgba(255, 255, 255, 0.06));
+            animation: orbFloat 14s ease-in-out infinite alternate-reverse;
         }
 
         .visual-panel {
@@ -239,6 +280,35 @@ session_start();
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transform-style: preserve-3d;
+        }
+
+        .visual-panel::before,
+        .visual-panel::after {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border-radius: 30px;
+            pointer-events: none;
+        }
+
+        .visual-panel::before {
+            background:
+                linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.08) 45%, transparent 65%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 60%);
+            mix-blend-mode: screen;
+            opacity: 0.55;
+            transform: translateZ(30px);
+            animation: panelSheen 9s ease-in-out infinite;
+        }
+
+        .visual-panel::after {
+            inset: auto 10% 14px 10%;
+            height: 72px;
+            background: radial-gradient(closest-side, rgba(0, 0, 0, 0.36), transparent 72%);
+            filter: blur(14px);
+            opacity: 0.45;
+            transform: translateZ(-12px);
         }
 
         .visual-pill {
@@ -343,6 +413,27 @@ session_start();
 
         @media (max-width: 540px) {
             .visual-grid { grid-template-columns: 1fr; }
+        }
+
+        @keyframes ambientDrift {
+            0% { transform: translate3d(-2%, -1%, -120px) scale(1.08) rotate(0deg); }
+            100% { transform: translate3d(2%, 1.5%, -120px) scale(1.12) rotate(8deg); }
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 180px 180px, 180px 180px; }
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate3d(0, 0, 0) scale(0.95) rotate(0deg); }
+            100% { transform: translate3d(-18px, 16px, 24px) scale(1.08) rotate(10deg); }
+        }
+
+        @keyframes panelSheen {
+            0% { transform: translate3d(-8px, 0, 30px) skewX(-10deg); opacity: 0.3; }
+            50% { transform: translate3d(14px, 0, 30px) skewX(-6deg); opacity: 0.7; }
+            100% { transform: translate3d(-8px, 0, 30px) skewX(-10deg); opacity: 0.3; }
         }
     </style>
 </head>
