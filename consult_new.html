@@ -22,14 +22,19 @@
         .symptom-checkbox input { margin-right: 10px; width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary); }
         .symptom-checkbox label { cursor: pointer; display: flex; align-items: center; flex: 1; }
         .form-actions { display: flex; gap: 12px; margin-top: 28px; }
-        .btn-submit { padding: 14px 28px; font-size: 15px; font-weight: 600; }
-        .btn-reset { padding: 14px 28px; font-size: 15px; font-weight: 600; background: var(--surface-alt); color: var(--text-primary); border: 1px solid var(--border); }
-        .btn-reset:hover { background: var(--surface); }
-        .info-section { background: var(--surface-alt); padding: 24px; border-radius: var(--radius-lg); }
+        .btn-submit { padding: 14px 28px; font-size: 15px; font-weight: 600; animation: heartbeat 1.5s ease-in-out infinite; }
+        .btn-submit:hover { animation: none; }
+        .btn-reset { padding: 14px 28px; font-size: 15px; font-weight: 600; background: var(--surface-alt); color: var(--text-primary); border: 1px solid var(--border); transition: all 0.3s; }
+        .btn-reset:hover { background: var(--surface); box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+        .info-section { background: var(--surface-alt); padding: 24px; border-radius: var(--radius-lg); animation: slideInFromLeft 0.8s ease-out; }
         .info-section h3 { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
-        .info-item { display: flex; gap: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; }
+        .info-item { display: flex; gap: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.6; animation: medicalFadeIn 1s ease-out; }
+        .info-item:nth-child(2) { animation-delay: 0.1s; }
+        .info-item:nth-child(3) { animation-delay: 0.2s; }
+        .info-item:nth-child(4) { animation-delay: 0.3s; }
+        .info-item:nth-child(5) { animation-delay: 0.4s; }
         .info-item:last-child { margin-bottom: 0; }
-        .info-icon { flex-shrink: 0; font-size: 20px; }
+        .info-icon { flex-shrink: 0; font-size: 20px; animation: rotateIn 0.8s ease-out; }
         .selected-info { background: var(--surface); padding: 16px; border-radius: var(--radius); margin-top: 16px; border-left: 4px solid #10b981; }
         .selected-info strong { color: var(--text-primary); }
         .loading-indicator { display: none; text-align: center; padding: 40px; animation: medicalFadeIn 0.6s ease-out; }
