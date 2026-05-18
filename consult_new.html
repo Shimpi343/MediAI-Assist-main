@@ -288,7 +288,31 @@
             document.getElementById('errorMessage').style.display = 'none';
         });
 
-        window.addEventListener('DOMContentLoaded', displaySymptoms);
+        window.addEventListener('DOMContentLoaded', () => {
+            displaySymptoms();
+            const sessionId = localStorage.getItem('sessionId');
+            if (!sessionId) {
+                // Disable interactive controls for guests
+                document.querySelectorAll('input[type="checkbox"]').forEach(i => i.disabled = true);
+                const notes = document.getElementById('additionalNotes'); if (notes) notes.disabled = true;
+                const submit = document.getElementById('submitBtn'); if (submit) submit.disabled = true;
+
+                // Update UI text
+                const selectedCount = document.getElementById('selectedCount');
+                if (selectedCount) selectedCount.textContent = 'Sign in to start a consultation';
+
+                // Add CTA to prompt login
+                const container = document.querySelector('.main-container');
+                if (container && !document.getElementById('loginCtaWrap')) {
+                    const wrap = document.createElement('div');
+                    wrap.id = 'loginCtaWrap';
+                    wrap.style = 'display:flex;justify-content:center;margin:18px 0';
+                    wrap.innerHTML = '<button id="goLogin" class="btn btn-primary">Sign in to Continue</button>';
+                    container.insertBefore(wrap, container.firstChild);
+                    document.getElementById('goLogin').addEventListener('click', () => window.location.href = 'login.html');
+                }
+            }
+        });
     </script>
 </body>
 </html>
@@ -403,7 +427,34 @@
         });
 
         // Initialize on page load
-        window.addEventListener('DOMContentLoaded', displaySymptoms);
+        function enforceLoginUI() {
+            const sessionId = localStorage.getItem('sessionId');
+            if (!sessionId) {
+                // disable symptom checkboxes
+                document.querySelectorAll('#symptomsContainer input[type="checkbox"]').forEach(cb => cb.disabled = true);
+                // disable notes textarea
+                const notes = document.getElementById('additionalNotes');
+                if (notes) notes.disabled = true;
+                // disable submit and update text
+                const submitBtn = document.getElementById('submitBtn');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sign in to start consultation';
+                }
+
+                // show banner with sign-in link
+                if (!document.getElementById('loginBanner')) {
+                    const banner = document.createElement('div');
+                    banner.id = 'loginBanner';
+                    banner.style.cssText = 'background: rgba(255,255,255,0.02); padding:12px; border-radius:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;';
+                    banner.innerHTML = `<div style="color:var(--text-secondary); font-weight:600">You must sign in to start a consultation.</div><div><a class="btn btn-primary" href="login.html">Sign in</a></div>`;
+                    const formSection = document.querySelector('.form-section');
+                    if (formSection) formSection.insertBefore(banner, formSection.firstChild);
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => { displaySymptoms(); enforceLoginUI(); });
     </script>
 </body>
 </html>
