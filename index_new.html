@@ -157,5 +157,25 @@
             <p style="margin-top:6px">For clinical reference only — always consult a healthcare professional.</p>
         </div>
     </div>
+    <script>
+        // Replace nav actions with user greeting when logged in
+        (function(){
+            const sessionId = localStorage.getItem('sessionId');
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            if (!sessionId) return;
+            const nav = document.getElementById('navActions');
+            if (!nav) return;
+            const display = userName && userName.trim().length ? userName.split(' ')[0] : (userEmail ? userEmail.split('@')[0] : 'User');
+            nav.innerHTML = `<span style="color:var(--accent);font-weight:700;margin-right:12px">Hello, ${display}</span><button id="navLogout" class="btn btn-ghost">Logout</button>`;
+            const logout = document.getElementById('navLogout');
+            logout.addEventListener('click', () => {
+                localStorage.removeItem('sessionId');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userName');
+                window.location.href = 'index_new.html';
+            });
+        })();
+    </script>
 </body>
 </html>
