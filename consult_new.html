@@ -372,13 +372,15 @@
 
             try {
                 // Call the backend API
+                const sessionId = localStorage.getItem('sessionId');
                 const response = await fetch('/api/predict_disease', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        symptoms: selectedSymptoms
+                        symptoms: selectedSymptoms,
+                        sessionId
                     })
                 });
 
