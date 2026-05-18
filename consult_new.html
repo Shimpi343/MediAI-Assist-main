@@ -458,6 +458,24 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => { displaySymptoms(); enforceLoginUI(); });
+
+        // Update header with user greeting if logged in
+        (function(){
+            const sessionId = localStorage.getItem('sessionId');
+            if (!sessionId) return;
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            const nav = document.getElementById('pageNav');
+            if (!nav) return;
+            const display = userName && userName.trim().length ? userName.split(' ')[0] : (userEmail ? userEmail.split('@')[0] : 'User');
+            nav.innerHTML = `<span style="margin-right:12px; font-weight:700; color:var(--text-primary);">Hello, ${display}</span><a id="navLogout" class="btn btn-ghost btn-small">Logout</a>`;
+            document.getElementById('navLogout').addEventListener('click', ()=>{
+                localStorage.removeItem('sessionId');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userName');
+                window.location.href = 'login.html';
+            });
+        })();
     </script>
 </body>
 </html>
