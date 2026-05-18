@@ -158,7 +158,7 @@
         </div>
     </div>
     <script>
-        // Replace nav actions with user greeting when logged in
+        // Inject profile dropdown into navbar when logged in
         (function(){
             const sessionId = localStorage.getItem('sessionId');
             const userName = localStorage.getItem('userName');
@@ -166,15 +166,35 @@
             if (!sessionId) return;
             const nav = document.getElementById('navActions');
             if (!nav) return;
-            const display = userName && userName.trim().length ? userName.split(' ')[0] : (userEmail ? userEmail.split('@')[0] : 'User');
-            nav.innerHTML = `<span style="color:var(--accent);font-weight:700;margin-right:12px">Hello, ${display}</span><button id="navLogout" class="btn btn-ghost">Logout</button>`;
-            const logout = document.getElementById('navLogout');
-            logout.addEventListener('click', () => {
-                localStorage.removeItem('sessionId');
-                localStorage.removeItem('userEmail');
-                localStorage.removeItem('userName');
-                window.location.href = 'index_new.html';
+            const displayName = userName && userName.trim().length ? userName : (userEmail || 'User');
+            const first = (displayName + '').split(' ')[0];
+            const initials = (displayName + '').split(' ').map(n => n[0] || '').slice(0,2).join('').toUpperCase();
+            nav.innerHTML = `
+                <div class="profile-wrap" style="position:relative;display:flex;align-items:center;">
+                    <button id="profileBtn" class="btn btn-ghost" style="display:flex;align-items:center;gap:8px;">
+                        <span class="avatar" style="width:28px;height:28px;border-radius:50%;background:#eef2ff;color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;">${initials}</span>
+                        <span id="profileName" style="font-weight:700;color:var(--accent);">Hello, ${first}</span>
+                    </button>
+                    <div id="profileMenu" style="position:absolute;right:0;top:44px;display:none;background:white;border:1px solid rgba(15,23,42,0.06);box-shadow:0 8px 24px rgba(2,6,23,0.08);border-radius:8px;min-width:160px;padding:6px;z-index:50">
+                        <a href="profile.html" id="profileLink" class="btn" style="display:block;text-align:left;padding:8px;border:none;background:transparent;color:var(--text-primary);">View Profile</a>
+                        <a href="dashboard.html" id="dashboardLink" class="btn" style="display:block;text-align:left;padding:8px;border:none;background:transparent;color:var(--text-primary);">Dashboard</a>
+                        <button id="menuLogout" class="btn" style="display:block;text-align:left;padding:8px;border:none;background:transparent;color:var(--danger);">Logout</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('profileBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const menu = document.getElementById('profileMenu');
+                menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
             });
+
+            document.getElementById('menuLogout').addEventListener('click', () => {
+                localStorage.removeItem('sessionId'); localStorage.removeItem('userEmail'); localStorage.removeItem('userName');
+                window.location.href = 'login.html';
+            });
+
+            document.addEventListener('click', () => { const m = document.getElementById('profileMenu'); if (m) m.style.display = 'none'; });
         })();
     </script>
 </body>
