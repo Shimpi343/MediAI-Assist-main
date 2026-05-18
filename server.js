@@ -106,7 +106,7 @@ app.post('/api/register', (req, res) => {
     const sessionId = generateSessionId();
     db.sessions[sessionId] = { user_id: user.id, email };
     
-    res.json({ success: true, message: 'Registration successful', user_id: user.id, sessionId });
+    res.json({ success: true, message: 'Registration successful', user_id: user.id, sessionId, name: user.name });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -126,7 +126,7 @@ app.post('/api/login', (req, res) => {
     const sessionId = generateSessionId();
     db.sessions[sessionId] = { user_id: user.id, email };
     
-    res.json({ success: true, message: 'Login successful', user_id: user.id, sessionId });
+    res.json({ success: true, message: 'Login successful', user_id: user.id, sessionId, name: user.name });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
