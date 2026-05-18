@@ -245,16 +245,21 @@
     <script>
         let sessionId = localStorage.getItem('sessionId');
         let userEmail = localStorage.getItem('userEmail');
+        let userName = localStorage.getItem('userName');
 
         if (!sessionId) {
             window.location.href = 'login.html';
         }
 
-        document.getElementById('userEmailDisplay').textContent = userEmail || 'User';
+        // Display greeting with user's first name (fall back to email if name unavailable)
+        const displayName = userName || userEmail || 'User';
+        const firstName = displayName.split(' ')[0] || displayName.split('@')[0];
+        document.getElementById('userEmailDisplay').textContent = `Hello, ${firstName}`;
 
         document.getElementById('logoutBtn').addEventListener('click', () => {
             localStorage.removeItem('sessionId');
             localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
             showToast('Logged out successfully', {type:'success', duration:1200});
             setTimeout(() => window.location.href = 'login.html', 800);
         });
