@@ -207,6 +207,18 @@
             const errorDiv = document.getElementById('errorMessage');
             errorDiv.style.display = 'none';
 
+            // Require user to be logged in before starting a consultation
+            const sessionId = localStorage.getItem('sessionId');
+            if (!sessionId) {
+                if (typeof showToast === 'function') {
+                    showToast('Please sign in to start a consultation', {type: 'error', duration: 1800});
+                } else {
+                    alert('Please sign in to start a consultation');
+                }
+                setTimeout(() => window.location.href = 'login.html', 900);
+                return;
+            }
+
             if (selectedSymptoms.length === 0) {
                 errorDiv.textContent = '⚠️ Please select at least one symptom';
                 errorDiv.style.display = 'block';
