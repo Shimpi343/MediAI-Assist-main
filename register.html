@@ -148,6 +148,7 @@
                 if (data.success) {
                     localStorage.setItem('sessionId', data.sessionId);
                     localStorage.setItem('userEmail', email);
+                    if (data.name) localStorage.setItem('userName', data.name);
                     showToast('Account created! Redirecting...', {type:'success', duration:1400});
                     setTimeout(() => window.location.href = 'dashboard.html', 1000);
                 } else {
