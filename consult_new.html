@@ -230,10 +230,11 @@
             document.getElementById('resultsSection').style.display = 'none';
 
             try {
+                const sessionId = localStorage.getItem('sessionId');
                 const response = await fetch('/api/predict_disease', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({symptoms: selectedSymptoms})
+                    body: JSON.stringify({symptoms: selectedSymptoms, sessionId})
                 });
 
                 const data = await response.json();

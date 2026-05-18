@@ -135,12 +135,17 @@ app.post('/api/login', (req, res) => {
 // Disease Prediction
 app.post('/api/predict_disease', (req, res) => {
   try {
-    const { symptoms } = req.body;
-    
+    const { symptoms, sessionId } = req.body;
+
+    // Require authenticated session for consultations
+    if (!sessionId || !db.sessions[sessionId]) {
+      return res.status(401).json({ success: false, message: 'Please login first' });
+    }
+
     // Mock prediction logic
     const severity = symptoms.length > 3 ? 'High' : symptoms.length > 1 ? 'Medium' : 'Low';
     const confidence = Math.min(0.65 + (symptoms.length * 0.05), 0.99);
-    
+
     const predictions = [
       'Common Cold',
       'Flu',
@@ -148,9 +153,9 @@ app.post('/api/predict_disease', (req, res) => {
       'Migraine',
       'Gastroenteritis'
     ];
-    
+
     const disease = predictions[Math.floor(Math.random() * predictions.length)];
-    
+
     res.json({
       success: true,
       disease,
