@@ -251,9 +251,15 @@
             window.location.href = 'login.html';
         }
 
-        // Display greeting with user's first name (fall back to email if name unavailable)
-        const displayName = userName || userEmail || 'User';
-        const firstName = displayName.split(' ')[0] || displayName.split('@')[0];
+        // Display greeting with user's first name (fall back to email local-part)
+        let firstName = 'User';
+        if (userName && userName.trim().length > 0) {
+            firstName = userName.split(' ')[0];
+        } else if (userEmail && userEmail.includes('@')) {
+            firstName = userEmail.split('@')[0];
+        } else if (userEmail) {
+            firstName = userEmail;
+        }
         document.getElementById('userEmailDisplay').textContent = `Hello, ${firstName}`;
 
         document.getElementById('logoutBtn').addEventListener('click', () => {
