@@ -568,6 +568,8 @@
                 if (data.success) {
                     localStorage.setItem('sessionId', data.sessionId);
                     localStorage.setItem('userEmail', email);
+                    // store user name if provided by server
+                    if (data.name) localStorage.setItem('userName', data.name);
                     if (rememberMe) {
                         localStorage.setItem('rememberMe', 'true');
                     }
