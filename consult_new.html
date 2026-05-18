@@ -291,6 +291,35 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             displaySymptoms();
+            // Inject profile dropdown into page nav when logged in
+            (function(){
+                const sessionId = localStorage.getItem('sessionId');
+                const userName = localStorage.getItem('userName');
+                const userEmail = localStorage.getItem('userEmail');
+                const nav = document.getElementById('pageNav');
+                if (!nav) return;
+                if (!sessionId) return;
+                const displayName = userName && userName.trim().length ? userName : (userEmail || 'User');
+                const first = (displayName + '').split(' ')[0];
+                const initials = (displayName + '').split(' ').map(n => n[0] || '').slice(0,2).join('').toUpperCase();
+                nav.innerHTML = `
+                    <div style="position:relative;display:flex;align-items:center;">
+                        <button id="profileBtn" class="btn btn-ghost btn-small" style="display:flex;align-items:center;gap:8px;">
+                            <span class="avatar" style="width:28px;height:28px;border-radius:50%;background:#eef2ff;color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;">${initials}</span>
+                            <span id="profileName" style="font-weight:700;color:var(--text-primary);">${first}</span>
+                        </button>
+                        <div id="profileMenu" style="position:absolute;right:0;top:44px;display:none;background:white;border:1px solid rgba(15,23,42,0.06);box-shadow:0 8px 24px rgba(2,6,23,0.08);border-radius:8px;min-width:160px;padding:6px;z-index:50">
+                            <a href="dashboard.html" class="btn" style="display:block;text-align:left;padding:8px;border:none;background:transparent;color:var(--text-primary);">Dashboard</a>
+                            <a href="chatbot.html" class="btn" style="display:block;text-align:left;padding:8px;border:none;background:transparent;color:var(--text-primary);">Chatbot</a>
+                            <button id="menuLogout" class="btn" style="display:block;text-align:left;padding:8px;border:none;background:transparent;color:var(--danger);">Logout</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('profileBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = document.getElementById('profileMenu'); m.style.display = (m.style.display==='block') ? 'none' : 'block'; });
+                document.getElementById('menuLogout').addEventListener('click', ()=>{ localStorage.removeItem('sessionId'); localStorage.removeItem('userEmail'); localStorage.removeItem('userName'); window.location.href='login.html'; });
+                document.addEventListener('click', ()=>{ const m = document.getElementById('profileMenu'); if (m) m.style.display='none'; });
+            })();
+
             const sessionId = localStorage.getItem('sessionId');
             if (!sessionId) {
                 // Disable interactive controls for guests
