@@ -189,35 +189,65 @@
         <!-- Stats Grid -->
         <div class="stats-grid">
             <div class="card stat-card card-accent">
-                <div class="number" id="consultationCount">0</div>
-                <div class="label">Health Reports</div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div class="number" id="consultationCount">0</div>
+                        <div class="label">Health Reports</div>
+                    </div>
+                    <div class="badge" style="font-size:20px;padding:10px 12px;">📄</div>
+                </div>
             </div>
             <div class="card stat-card card-accent">
-                <div class="number" id="appointmentCount">0</div>
-                <div class="label">Upcoming Visits</div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div class="number" id="appointmentCount">0</div>
+                        <div class="label">Upcoming Visits</div>
+                    </div>
+                    <div class="badge badge-success" style="font-size:20px;padding:10px 12px;">📅</div>
+                </div>
             </div>
             <div class="card stat-card card-accent">
-                <div class="number" id="messagesCount">0</div>
-                <div class="label">AI Messages</div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div class="number" id="messagesCount">0</div>
+                        <div class="label">AI Messages</div>
+                    </div>
+                    <div class="badge badge-danger" style="font-size:20px;padding:10px 12px;">💬</div>
+                </div>
             </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="action-buttons">
-            <a href="consult_new.html" class="card action-card-btn">
-                <div class="icon">💊</div>
-                <div class="title">My Reports</div>
-                <div class="desc">Review symptom checks and health summaries</div>
+            <a href="consult_new.html" class="action-card">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div class="icon">💊</div>
+                        <div class="title">My Reports</div>
+                        <div class="desc">Review symptom checks and health summaries</div>
+                    </div>
+                    <div style="font-size:28px;opacity:0.9">➜</div>
+                </div>
             </a>
-            <a href="#appointments" class="card action-card-btn">
-                <div class="icon">📅</div>
-                <div class="title">Book a Visit</div>
-                <div class="desc">Schedule your next healthcare visit</div>
+            <a href="#appointments" class="action-card">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div class="icon">📅</div>
+                        <div class="title">Book a Visit</div>
+                        <div class="desc">Schedule your next healthcare visit</div>
+                    </div>
+                    <div style="font-size:28px;opacity:0.9">➜</div>
+                </div>
             </a>
-            <a href="chatbot.html" class="card action-card-btn">
-                <div class="icon">💬</div>
-                <div class="title">AI Support</div>
-                <div class="desc">Get quick answers about symptoms</div>
+            <a href="chatbot.html" class="action-card">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div class="icon">💬</div>
+                        <div class="title">AI Support</div>
+                        <div class="desc">Get quick answers about symptoms</div>
+                    </div>
+                    <div style="font-size:28px;opacity:0.9">➜</div>
+                </div>
             </a>
         </div>
 
